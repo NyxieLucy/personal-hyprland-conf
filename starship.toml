@@ -1,0 +1,18 @@
+format = """
+[╭─\U000f0035 Nyxie](bold #ec4899)──[\U000f024b $directory](bold #a8e6cf)──[\U000f062c $git_branch](bold #dcedc1)
+[╰─\U000f013e ](bold #ec4899)$character"""
+
+[directory]
+style = "bold #a8e6cf"
+format = "$path "
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+style = "bold #dcedc1"
+format = "$symbol$branch "
+symbol = ""
+
+[character]
+success_symbol = "[❯](bold #ec4899)"
+error_symbol = "[❯](bold #ff0000)"

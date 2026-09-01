@@ -1,0 +1,177 @@
+{
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                    NYXIE // ORBITAL HUD                    ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "layer": "top",
+  "position": "top",
+  "height": 58,
+  "margin-top": 8,
+  "margin-left": 14,
+  "margin-right": 14,
+  "spacing": 0,
+  // ──────────────────────────────────────────────────────────────
+  // MODULE MAP
+  // ──────────────────────────────────────────────────────────────
+  "modules-left": [
+    "custom/constellation",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "custom/orbit",
+    "clock",
+    "custom/quote"
+  ],
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "cpu",
+    "memory",
+    "battery",
+    "custom/launcher"
+  ],
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                        CONSTELLATION                       ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "custom/constellation": {
+    "format": "✦",
+    "tooltip": false
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                         WORKSPACES                         ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "active-only": false,
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "·",
+      "persistent": "·",
+      "urgent": "◆"
+    },
+    "persistent-workspaces": {
+      "*": 6
+    }
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                       WINDOW TITLE                         ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 42,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*)Mozilla Firefox(.*)": "Firefox  //  $1",
+      "(.*)kitty(.*)": "Terminal  //  $1",
+      "(.*)Code(.*)": "Code  //  $1"
+    }
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                         ORBIT CORE                          ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "custom/orbit": {
+    "format": "◉",
+    "tooltip": false
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                           CLOCK                            ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%d.%m.%Y}",
+    "tooltip-format": "<big>{:%A}</big>\n" +
+            "{:%d %B %Y}\n\n" +
+            "Moon phase: orbital\n" +
+            "Local time: {:%H:%M:%S}",
+    "interval": 1
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                         QUOTE CORE                          ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "custom/quote": {
+    "exec": "echo 'BEAUTY WILL SAVE THE WORLD'",
+    "interval": 3600,
+    "format": "{}",
+    "tooltip": false
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                           NETWORK                          ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "network": {
+    "interval": 2,
+    "format-wifi": "◌  {essid}  {signalStrength}%",
+    "format-ethernet": "◇  {ifname}",
+    "format-disconnected": "×  OFFLINE",
+    "tooltip-format": "INTERFACE   {ifname}\n" +
+            "ADDRESS     {ipaddr}\n" +
+            "SIGNAL      {signalStrength}%\n" +
+            "STATE       {operstate}",
+    "on-click": "nm-connection-editor"
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                           AUDIO                            ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "pulseaudio": {
+    "format": "♫  {volume}%",
+    "format-muted": "♫  MUTED",
+    "format-icons": {
+      "default": [
+        "·",
+        "♫",
+        "♫"
+      ]
+    },
+    "scroll-step": 5,
+    "tooltip-format": "AUDIO\n" +
+            "Volume: {volume}%\n" +
+            "Device: {desc}",
+    "on-click": "pavucontrol"
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                            CPU                             ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "cpu": {
+    "interval": 2,
+    "format": "CPU  {usage}%",
+    "tooltip": true
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                           MEMORY                            ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "memory": {
+    "interval": 2,
+    "format": "RAM  {percentage}%",
+    "tooltip": true
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                          BATTERY                            ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "battery": {
+    "interval": 5,
+    "format": "BAT  {capacity}%",
+    "format-charging": "BAT  {capacity}%  +",
+    "format-full": "BAT  {capacity}%  FULL",
+    "format-icons": [
+      "▱",
+      "▰"
+    ],
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "tooltip-format": "BATTERY\n" +
+            "Charge: {capacity}%\n" +
+            "Status: {status}\n" +
+            "Remaining: {time}"
+  },
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║                         LAUNCHER                            ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  "custom/launcher": {
+    "format": "☰",
+    "tooltip": false,
+    "on-click": "wofi --show drun"
+  }
+}

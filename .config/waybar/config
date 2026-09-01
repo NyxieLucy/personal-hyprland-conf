@@ -1,0 +1,56 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin-top": 8,
+  "margin-left": 14,
+  "margin-right": 14,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "cpu",
+    "memory",
+    "battery"
+  ],
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "persistent-workspaces": {
+      "*": 5
+    }
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "interval": 1
+  },
+  "network": {
+    "interval": 2,
+    "format-wifi": "Wi-Fi {signalStrength}%",
+    "format-ethernet": "ETH",
+    "format-disconnected": "OFFLINE"
+  },
+  "pulseaudio": {
+    "format": "音 {volume}%",
+    "format-muted": "音 MUTED",
+    "scroll-step": 5
+  },
+  "cpu": {
+    "interval": 2,
+    "format": "CPU {usage}%"
+  },
+  "memory": {
+    "interval": 2,
+    "format": "RAM {percentage}%"
+  },
+  "battery": {
+    "interval": 5,
+    "format": "BAT {capacity}%",
+    "format-charging": "BAT {capacity}% +"
+  }
+}

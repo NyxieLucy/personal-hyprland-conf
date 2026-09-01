@@ -1,0 +1,119 @@
+[manager]
+cwd = { fg = "#87ceeb" }
+
+[manager.hovered]
+fg = "#13141c"
+bg = "#a8e6cf"
+bold = true
+
+[manager.preview_hovered]
+underline = true
+
+[manager.find_keyword]
+fg = "#ec4899"
+bold = true
+
+[manager.find_position]
+fg = "#7aa2f7"
+
+[mode]
+normal_main = { fg = "#13141c", bg = "#a8e6cf", bold = true }
+normal_alt = { fg = "#a8e6cf", bg = "#2a2b3d" }
+select_main = { fg = "#13141c", bg = "#ec4899", bold = true }
+select_alt = { fg = "#ec4899", bg = "#2a2b3d" }
+
+[status]
+separator_open = ""
+separator_close = ""
+separator_style = { fg = "#2a2b3d", bg = "#2a2b3d" }
+
+[status.mode]
+normal = { fg = "#13141c", bg = "#a8e6cf", bold = true }
+select = { fg = "#13141c", bg = "#ec4899", bold = true }
+
+[status.progress]
+label = { fg = "#9ca3af" }
+progress = { fg = "#a8e6cf" }
+sep = { fg = "#2a2b3d" }
+
+[status.permissions]
+t = { fg = "#a8e6cf" }
+r = { fg = "#7aa2f7" }
+w = { fg = "#ec4899" }
+x = { fg = "#dcedc1" }
+s = { fg = "#9ca3af" }
+
+[input]
+border = { fg = "#2a2b3d" }
+title = { fg = "#9ca3af" }
+value = { fg = "#4a4b5d" }
+selected = { bg = "#2a2b3d" }
+
+[select]
+border = { fg = "#2a2b3d" }
+active = { fg = "#ec4899", bold = true }
+inactive = { fg = "#4a4b5d" }
+
+[tasks]
+border = { fg = "#2a2b3d" }
+title = { fg = "#9ca3af" }
+hovered = { bg = "#2a2b3d" }
+
+[which]
+cols = 3
+mask = { bg = "#13141c" }
+cand = { fg = "#a8e6cf" }
+rest = { fg = "#9ca3af" }
+desc = { fg = "#7aa2f7" }
+separator = "  "
+separator_style = { fg = "#2a2b3d" }
+
+[help]
+on = { fg = "#ec4899" }
+run = { fg = "#a8e6cf" }
+desc = { fg = "#9ca3af" }
+hovered = { bg = "#2a2b3d" }
+footer = { fg = "#2a2b3d", bg = "#9ca3af" }
+
+[notify]
+title_info = { fg = "#a8e6cf" }
+title_warn = { fg = "#dcedc1" }
+title_error = { fg = "#ec4899" }
+
+[[filetype.rules]]
+mime = "inode/directory"
+fg = "#a8e6cf"
+
+[[filetype.rules]]
+mime = "text/*"
+fg = "#4a4b5d"
+
+[[filetype.rules]]
+mime = "image/*"
+fg = "#7aa2f7"
+
+[[filetype.rules]]
+mime = "video/*"
+fg = "#ec4899"
+
+[[filetype.rules]]
+mime = "audio/*"
+fg = "#dcedc1"
+
+[[filetype.rules]]
+mime = "application/json"
+fg = "#a8e6cf"
+
+[[filetype.rules]]
+mime = "application/zip"
+fg = "#9ca3af"
+
+[[filetype.rules]]
+mime = "*"
+is = "orphan"
+fg = "#ff0000"
+
+[[filetype.rules]]
+mime = "*"
+is = "exec"
+fg = "#a8e6cf"

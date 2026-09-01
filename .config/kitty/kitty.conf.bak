@@ -1,0 +1,39 @@
+# ── Font ──
+# font_family JetBrainsMono Nerd Font
+font_size 10.0
+adjust_line_height 110%
+
+# ── Cursor ──
+cursor_shape beam
+cursor_beam_thickness 1.8
+cursor_blink_interval 0.5
+
+# ── Window Layout ──
+remember_window_size yes
+initial_window_width 900
+initial_window_height 580
+window_padding_width 3
+hide_window_decorations yes
+
+# ── Transparency & Blur ──
+background_opacity 0.85
+background_blur 7
+
+# ── Keybindings ──
+clear_all_shortcuts no
+map ctrl+c copy_to_clipboard
+map ctrl+v paste_to_clipboard
+map ctrl+shift+equal change_font_size all +1.0
+map ctrl+shift+minus change_font_size all -1.0
+map ctrl+shift+0 change_font_size all 0
+
+# ── Theme (Injected by switch-theme) ──
+include theme.conf
+
+
+# BEGIN_KITTY_FONTS
+font_family      family='JetBrainsMono Nerd Font Mono' postscript_name=JetBrainsMonoNFM-Regular
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+# END_KITTY_FONTS

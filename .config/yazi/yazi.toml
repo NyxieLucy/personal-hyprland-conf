@@ -1,0 +1,47 @@
+[manager]
+show_hidden = false
+sort_by = "alphabetical"
+sort_sensitive = true
+sort_reverse = false
+sort_dir_first = true
+linemode = "none"
+show_symlink = true
+
+[preview]
+tab_size = 2
+max_width = 600
+max_height = 900
+cache_dir = ""
+image_filter = "triangle"
+image_quality = 75
+sixel_fraction = 15
+ueberzug_scale = 1
+ueberzug_offset = [0, 0, 0, 0]
+
+[opener]
+edit = [
+    { run = '$EDITOR "$@"', desc = "$EDITOR", block = true, for = "unix" },
+]
+open = [
+    { run = 'xdg-open "$@"', desc = "Open", for = "linux" },
+]
+
+[[open.rules]]
+mime = "text/*"
+use = "edit"
+
+[[open.rules]]
+mime = "image/*"
+use = "open"
+
+[[open.rules]]
+mime = "video/*"
+use = "open"
+
+[[open.rules]]
+mime = "audio/*"
+use = "open"
+
+[[open.rules]]
+mime = "*"
+use = "open"

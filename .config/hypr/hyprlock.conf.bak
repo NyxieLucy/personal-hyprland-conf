@@ -1,0 +1,75 @@
+# ~/.config/hypr/hyprlock.conf
+# soft void lockscreen · blurred background · minimal
+
+general {
+    disable_loading_bar = true
+    hide_cursor         = true
+    grace               = 5       # 5 sec grace period after lock before requiring password
+    no_fade_in          = false
+}
+
+background {
+    monitor  =
+    path     = /home/nyxie/wallpapers/kawaii.png    # blurs your current screen — very elegant
+    blur_size    = 4
+    blur_passes  = 2
+    noise        = 0.01
+    contrast     = 0.9
+    brightness   = 0.7
+    vibrancy     = 0.2
+    vibrancy_darkness = 0.3
+}
+
+# clock
+label {
+    monitor =
+    text    = cmd[update:1000] echo "<b>$(date +"%H:%M")</b>"
+    color   = rgba(e8d5f5ff)
+    font_size   = 72
+    font_family = JetBrains Mono Nerd Font
+    position    = 0, 80
+    halign      = center
+    valign      = center
+}
+
+# date
+label {
+    monitor =
+    text    = cmd[update:60000] echo "$(date +"%A, %B %d")"
+    color   = rgba(c9b4f5cc)
+    font_size   = 18
+    font_family = JetBrains Mono Nerd Font
+    position    = 0, 10
+    halign      = center
+    valign      = center
+}
+
+# password input
+input-field {
+    monitor  =
+    size     = 280, 48
+    outline_thickness = 2
+
+    dots_size    = 0.3
+    dots_spacing = 0.2
+    dots_center  = true
+
+    outer_color  = rgba(c9b4f580)
+    inner_color  = rgba(0d0a1480)
+    font_color   = rgba(e8d5f5ff)
+    fade_on_empty = true
+    placeholder_text = <i>  password...</i>
+
+    fail_color       = rgba(f2a7c3ff)
+    fail_text        = <i>$FAIL <b>($ATTEMPTS)</b></i>
+    fail_transition  = 300
+
+    capslock_color   = rgba(f5d4a7ff)
+
+    position = 0, -120
+    halign   = center
+    valign   = center
+
+    check_color  = rgba(c9b4f5ff)
+    rounding     = 12
+}
