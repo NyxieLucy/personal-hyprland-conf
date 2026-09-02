@@ -12,27 +12,27 @@ Featuring a custom-built theme-switching engine that seamlessly transitions your
 ### Void
 
 *Deep space aesthetics with pastel mint and soft pink accents.*
-![Void Theme](https://via.placeholder.com/800x450/13141c/a8e6cf?text=Void+Theme+Screenshot)
+![Void Theme](./assets/void-theme.png)
 
 ### CityPop (Vocaloid)
 
-*Inspired by Miku and Teto. Dark blue-grey with teal and hot pink.*
-![CityPop Theme](https://via.placeholder.com/800x450/1a1b26/39c5bb?text=CityPop+Theme+Screenshot)
+*Inspired by Miku and Teto. dark blue-grey with teal and hot pink.*
+![CityPop Theme](./assets/citypop-theme.png)
 
 ### Earth
 
-*Nature-inspired. Sage greens, warm browns, and cream whites.*
-![Earth Theme](https://via.placeholder.com/800x450/2b2d25/8fbc8f?text=Earth+Theme+Screenshot)
+*Nature-inspired. Sage green, warm browns, and cream whites.*
+![Earth Theme](./assets/earth-theme.png)
 
 ### Pastel (Kawaii)
 
 *Soft, light, and cute. Pinks, lavenders, and high contrast text.*
-![Pastel Theme](https://via.placeholder.com/800x450/fce7f3/ec4899?text=Pastel+Theme+Screenshot)
+![Pastel Theme](./assets/pastel-theme.png)
 
 ### Monochrome (Manga)
 
 *Stark black and white. Sharp edges, zero rounding, pure contrast.*
-![Monochrome Theme](https://via.placeholder.com/800x450/0a0a0a/ffffff?text=Monochrome+Theme+Screenshot)
+![Monochrome Theme](./assets/BnW-theme.png)
 
 ---
 
