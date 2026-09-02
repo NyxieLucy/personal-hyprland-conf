@@ -32,7 +32,7 @@ Featuring a custom-built theme-switching engine that seamlessly transitions your
 ### Monochrome (Manga)
 
 *Stark black and white. Sharp edges, zero rounding, pure contrast.*
-![Monochrome Theme](./assets/BnW-theme.png)
+![Monochrome Theme](./assets/mono-theme.png)
 
 ---
 
