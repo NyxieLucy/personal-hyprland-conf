@@ -1,0 +1,43 @@
+@import "/home/nyxie/.config/waybar/theme.css";
+
+window {
+    background-color: @bg;
+    border-radius: 20px;
+    border: 1px solid @border;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+#input {
+    margin: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: @entry-bg;
+    color: @text;
+    border: 1px solid @border;
+}
+
+#inner-box {
+    margin: 4px 12px 12px 12px;
+}
+
+#entry {
+    padding: 12px 16px;
+    margin: 4px 0;
+    border-radius: 12px;
+    background-color: @entry-bg;
+    color: @text;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#entry:selected {
+    background-color: @accent;
+    color: @bg;
+    border-color: @accent;
+}
+
+#text {
+    font-size: 14px;
+    font-weight: 600;
+}
