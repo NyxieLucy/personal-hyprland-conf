@@ -1,7 +1,1 @@
-@define-color bg #0a0a0a;
-@define-color text #f5f5f5;
-@define-color text-dim #737373;
-@define-color accent #ffffff;
-@define-color selected #333333;
-@define-color cream #e5e5e5;
-@define-color line #262626;
+@define-color bg #1a1b26; @define-color bg-soft #24283b; @define-color module-bg #24283b; @define-color entry-bg #24283b; @define-color text #c0caf5; @define-color fg #c0caf5; @define-color text-dim #565f89; @define-color gray #565f89; @define-color border #292e42; @define-color line #292e42; @define-color accent #39c5bb; @define-color selected #f7768e; @define-color cream #7aa2f7;

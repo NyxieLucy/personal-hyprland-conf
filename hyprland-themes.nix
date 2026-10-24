@@ -89,10 +89,12 @@ let
         $GAPS_IN = 10
         $GAPS_OUT = 8
         $COLOR_ACTIVE_BORDER = 0x39c5bbee
+        $COLOR_ACTIVE_BORDER_2 = 0x7aa2f7ee
         $COLOR_INACTIVE_BORDER = 0x292e42aa
-        $ROUNDING = 16
+        $ROUNDING = 0
         $COLOR_SHADOW = 0x00000088
         $BLUR_VIBRANCY = 0.25
+        $CURSOR_THEME = miku-cursor-linux
         $COLOR_BG = 0x1a1b26
       '';
       waybar-css = ''
