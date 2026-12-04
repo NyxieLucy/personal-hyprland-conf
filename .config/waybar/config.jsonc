@@ -1,26 +1,19 @@
 {
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                    NYXIE // ORBITAL HUD                    ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "layer": "top",
   "position": "top",
-  "height": 58,
-  "margin-top": 8,
-  "margin-left": 14,
-  "margin-right": 14,
+  "height": 40,
+  "margin-top": 10,
+  "margin-left": 16,
+  "margin-right": 16,
   "spacing": 0,
-  // ──────────────────────────────────────────────────────────────
-  // MODULE MAP
-  // ──────────────────────────────────────────────────────────────
+  "include": ["/home/nyxie/.config/waybar/theme-calendar.jsonc"],
   "modules-left": [
-    "custom/constellation",
+    "custom/launcher",
     "hyprland/workspaces",
     "hyprland/window"
   ],
   "modules-center": [
-    "custom/orbit",
-    "clock",
-    "custom/quote"
+    "clock"
   ],
   "modules-right": [
     "network",
@@ -28,150 +21,97 @@
     "cpu",
     "memory",
     "battery",
-    "custom/launcher"
+    "custom/power-menu"
   ],
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                        CONSTELLATION                       ║
-  // ╚══════════════════════════════════════════════════════════════╝
-  "custom/constellation": {
-    "format": "✦",
-    "tooltip": false
+  "custom/launcher": {
+    "format": "☰",
+    "tooltip": false,
+    "on-click": "wofi --show drun"
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                         WORKSPACES                         ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "hyprland/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
     "active-only": false,
     "format": "{icon}",
     "format-icons": {
-      "active": "●",
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
       "default": "·",
-      "persistent": "·",
       "urgent": "◆"
     },
     "persistent-workspaces": {
       "*": 6
     }
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                       WINDOW TITLE                         ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "hyprland/window": {
     "format": "{title}",
-    "max-length": 42,
+    "max-length": 40,
     "separate-outputs": true,
     "rewrite": {
-      "(.*)Mozilla Firefox(.*)": "Firefox  //  $1",
-      "(.*)kitty(.*)": "Terminal  //  $1",
-      "(.*)Code(.*)": "Code  //  $1"
+      "(.*)Mozilla Firefox(.*)": "Firefox",
+      "(.*)kitty(.*)": "Terminal",
+      "(.*)Code(.*)": "Code"
     }
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                         ORBIT CORE                          ║
-  // ╚══════════════════════════════════════════════════════════════╝
-  "custom/orbit": {
-    "format": "◉",
-    "tooltip": false
-  },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                           CLOCK                            ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "clock": {
     "format": "{:%H:%M}",
-    "format-alt": "{:%d.%m.%Y}",
-    "tooltip-format": "<big>{:%A}</big>\n" +
-            "{:%d %B %Y}\n\n" +
-            "Moon phase: orbital\n" +
-            "Local time: {:%H:%M:%S}",
-    "interval": 1
+    "format-alt": "{:%a %d %b}",
+    "interval": 1,
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1
+    },
+    "actions": {
+      "on-click-right": "mode"
+    }
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                         QUOTE CORE                          ║
-  // ╚══════════════════════════════════════════════════════════════╝
-  "custom/quote": {
-    "exec": "echo 'BEAUTY WILL SAVE THE WORLD'",
-    "interval": 3600,
-    "format": "{}",
-    "tooltip": false
-  },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                           NETWORK                          ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "network": {
     "interval": 2,
-    "format-wifi": "◌  {essid}  {signalStrength}%",
-    "format-ethernet": "◇  {ifname}",
-    "format-disconnected": "×  OFFLINE",
-    "tooltip-format": "INTERFACE   {ifname}\n" +
-            "ADDRESS     {ipaddr}\n" +
-            "SIGNAL      {signalStrength}%\n" +
-            "STATE       {operstate}",
+    "format-wifi": "◌ {essid} {signalStrength}%",
+    "format-ethernet": "◇ {ifname}",
+    "format-disconnected": "× OFFLINE",
+    "tooltip-format": "{ifname}\n{ipaddr}\n{signalStrength}%",
     "on-click": "nm-connection-editor"
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                           AUDIO                            ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "pulseaudio": {
-    "format": "♫  {volume}%",
-    "format-muted": "♫  MUTED",
-    "format-icons": {
-      "default": [
-        "·",
-        "♫",
-        "♫"
-      ]
-    },
+    "format": "♫ {volume}%",
+    "format-muted": "♫ muted",
     "scroll-step": 5,
-    "tooltip-format": "AUDIO\n" +
-            "Volume: {volume}%\n" +
-            "Device: {desc}",
+    "tooltip-format": "{volume}%\n{desc}",
     "on-click": "pavucontrol"
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                            CPU                             ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "cpu": {
     "interval": 2,
-    "format": "CPU  {usage}%",
+    "format": "CPU {usage}%",
     "tooltip": true
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                           MEMORY                            ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "memory": {
     "interval": 2,
-    "format": "RAM  {percentage}%",
+    "format": "RAM {percentage}%",
     "tooltip": true
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                          BATTERY                            ║
-  // ╚══════════════════════════════════════════════════════════════╝
   "battery": {
     "interval": 5,
-    "format": "BAT  {capacity}%",
-    "format-charging": "BAT  {capacity}%  +",
-    "format-full": "BAT  {capacity}%  FULL",
-    "format-icons": [
-      "▱",
-      "▰"
-    ],
+    "format": "BAT {capacity}%",
+    "format-charging": "BAT {capacity}% +",
+    "format-full": "BAT {capacity}%",
     "states": {
       "warning": 30,
       "critical": 15
     },
-    "tooltip-format": "BATTERY\n" +
-            "Charge: {capacity}%\n" +
-            "Status: {status}\n" +
-            "Remaining: {time}"
+    "tooltip-format": "Battery  {capacity}%"
   },
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║                         LAUNCHER                            ║
-  // ╚══════════════════════════════════════════════════════════════╝
-  "custom/launcher": {
-    "format": "☰",
+  "custom/power-menu": {
+    "format": "⏻",
+    "interval": 3,
     "tooltip": false,
-    "on-click": "wofi --show drun"
+    "on-click": "/home/nyxie/.config/hypr/power-menu.sh"
   }
 }

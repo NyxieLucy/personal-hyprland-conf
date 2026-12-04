@@ -1,0 +1,13 @@
+{
+  "clock": {
+    "calendar": {
+      "format": {
+        "months":   "<span color='#dcedc1'><b>{}</b></span>",
+        "days":     "<span color='#e0e0e0'><b>{}</b></span>",
+        "weeks":    "<span color='#6b6c7e'><b>W{}</b></span>",
+        "weekdays": "<span color='#a8e6cf'><b>{}</b></span>",
+        "today":    "<span color='#ff8b94'><b><u>{}</u></b></span>"
+      }
+    }
+  }
+}

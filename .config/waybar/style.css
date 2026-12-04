@@ -5,8 +5,8 @@
   border-radius: 0;
   min-height: 0;
   font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 window#waybar {
@@ -14,52 +14,143 @@ window#waybar {
   color: @text;
 }
 
+/* ── Floating islands ─────────────────────────────────────────── */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: alpha(@bg, 0.82);
+  border: 1px solid alpha(@text, 0.08);
+  border-radius: 14px;
+  padding: 3px 9px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* ── Shared module behaviour ──────────────────────────────────── */
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#battery,
+#custom-power-menu,
+#custom-launcher,
+#hyprland-window,
+#clock {
+  padding: 0 9px;
+  color: @text-dim;
+  transition: color 0.25s ease;
+}
+
+#network:hover,
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#battery:hover {
+  color: @accent;
+}
+
+/* ── Workspaces ───────────────────────────────────────────────── */
 #workspaces {
-  padding: 4px 12px;
-  background: alpha(@bg, 0.88);
-  border: 1px solid alpha(@text, 0.07);
-  border-radius: 10px;
+  background: transparent;
+  padding: 0 2px;
 }
 
 #workspaces button {
-  padding: 0 8px;
+  padding: 0 7px;
+  margin: 0 2px;
+  min-width: 20px;
   color: @text-dim;
   background: transparent;
+  border-radius: 9px;
+  transition: all 0.22s ease;
+}
+
+#workspaces button:hover {
+  color: @text;
+  background: alpha(@text, 0.07);
 }
 
 #workspaces button.active {
   color: @bg;
   background: @accent;
-  border-radius: 6px;
 }
 
+#workspaces button.urgent {
+  color: @bg;
+  background: @selected;
+}
+
+/* ── Clock (focal point) ──────────────────────────────────────── */
 #clock {
-  padding: 4px 16px;
-  background: alpha(@bg, 0.88);
-  border: 1px solid alpha(@text, 0.07);
-  border-radius: 10px;
   color: @text;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0 6px;
 }
 
-.modules-right {
-  padding: 4px 12px;
-  background: alpha(@bg, 0.88);
-  border: 1px solid alpha(@text, 0.07);
-  border-radius: 10px;
-}
-
-#network, #pulseaudio, #cpu, #memory, #battery {
-  padding: 0 8px;
+/* ── Window title ─────────────────────────────────────────────── */
+#hyprland-window {
+  font-style: italic;
   color: @text-dim;
+  padding-left: 4px;
 }
 
-#network { border-right: 1px solid alpha(@line, 0.55); }
-#pulseaudio { border-right: 1px solid alpha(@line, 0.55); }
-#cpu { border-right: 1px solid alpha(@line, 0.55); }
-#memory { border-right: 1px solid alpha(@line, 0.55); }
+/* ── Launcher ─────────────────────────────────────────────────── */
+#custom-launcher {
+  color: @accent;
+  font-size: 14px;
+  padding: 0 10px 0 4px;
+}
 
-#network:hover, #pulseaudio:hover, #cpu:hover, #memory:hover, #battery:hover {
+#custom-launcher:hover {
+  color: @selected;
+}
+
+/* ── Power button ─────────────────────────────────────────────── */
+#custom-power-menu {
+  color: @selected;
+  padding: 0 6px 0 10px;
+}
+
+#custom-power-menu:hover {
   color: @accent;
 }
 
-#battery.warning, #battery.critical { color: @selected; }
+/* ── Separators on the right cluster ──────────────────────────── */
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#battery {
+  border-right: 1px solid alpha(@text, 0.08);
+}
+
+#battery {
+  border-right: none;
+}
+
+/* ── Battery states ───────────────────────────────────────────── */
+#battery.warning {
+  color: @selected;
+}
+
+#battery.critical {
+  color: @selected;
+}
+
+#battery.charging {
+  color: @accent;
+}
+
+/* ── Tooltip ──────────────────────────────────────────────────── */
+tooltip {
+  background: alpha(@bg, 0.96);
+  border: 1px solid alpha(@text, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+}
+
+tooltip label {
+  color: @text;
+  padding: 8px 10px;
+}

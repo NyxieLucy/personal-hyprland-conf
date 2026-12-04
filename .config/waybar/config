@@ -1,12 +1,16 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 36,
-  "margin-top": 8,
-  "margin-left": 14,
-  "margin-right": 14,
+  "height": 40,
+  "margin-top": 10,
+  "margin-left": 16,
+  "margin-right": 16,
+  "spacing": 0,
+  "include": ["/home/nyxie/.config/waybar/theme-calendar.jsonc"],
   "modules-left": [
-    "hyprland/workspaces"
+    "custom/launcher",
+    "hyprland/workspaces",
+    "hyprland/window"
   ],
   "modules-center": [
     "clock"
@@ -16,41 +20,98 @@
     "pulseaudio",
     "cpu",
     "memory",
-    "battery"
+    "battery",
+    "custom/power-menu"
   ],
+  "custom/launcher": {
+    "format": "☰",
+    "tooltip": false,
+    "on-click": "wofi --show drun"
+  },
   "hyprland/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
+    "active-only": false,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "default": "·",
+      "urgent": "◆"
+    },
     "persistent-workspaces": {
-      "*": 5
+      "*": 6
+    }
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*)Mozilla Firefox(.*)": "Firefox",
+      "(.*)kitty(.*)": "Terminal",
+      "(.*)Code(.*)": "Code"
     }
   },
   "clock": {
     "format": "{:%H:%M}",
-    "interval": 1
+    "format-alt": "{:%a %d %b}",
+    "interval": 1,
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1
+    },
+    "actions": {
+      "on-click-right": "mode"
+    }
   },
   "network": {
     "interval": 2,
-    "format-wifi": "Wi-Fi {signalStrength}%",
-    "format-ethernet": "ETH",
-    "format-disconnected": "OFFLINE"
+    "format-wifi": "◌ {essid} {signalStrength}%",
+    "format-ethernet": "◇ {ifname}",
+    "format-disconnected": "× OFFLINE",
+    "tooltip-format": "{ifname}\n{ipaddr}\n{signalStrength}%",
+    "on-click": "nm-connection-editor"
   },
   "pulseaudio": {
-    "format": "音 {volume}%",
-    "format-muted": "音 MUTED",
-    "scroll-step": 5
+    "format": "♫ {volume}%",
+    "format-muted": "♫ muted",
+    "scroll-step": 5,
+    "tooltip-format": "{volume}%\n{desc}",
+    "on-click": "pavucontrol"
   },
   "cpu": {
     "interval": 2,
-    "format": "CPU {usage}%"
+    "format": "CPU {usage}%",
+    "tooltip": true
   },
   "memory": {
     "interval": 2,
-    "format": "RAM {percentage}%"
+    "format": "RAM {percentage}%",
+    "tooltip": true
   },
   "battery": {
     "interval": 5,
     "format": "BAT {capacity}%",
-    "format-charging": "BAT {capacity}% +"
+    "format-charging": "BAT {capacity}% +",
+    "format-full": "BAT {capacity}%",
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "tooltip-format": "Battery  {capacity}%"
+  },
+  "custom/power-menu": {
+    "format": "⏻",
+    "interval": 3,
+    "tooltip": false,
+    "on-click": "/home/nyxie/.config/hypr/power-menu.sh"
   }
 }

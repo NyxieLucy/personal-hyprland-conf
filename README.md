@@ -3,47 +3,35 @@
 > *"Beauty will save the world."*
 
 A fully synchronized, dynamic, and aesthetic NixOS + Hyprland setup.
-Featuring a custom-built theme-switching engine that seamlessly transitions your entire desktop environment—including Waybar, Kitty, Yazi, Fastfetch, and Wallpapers—with a single command.
+Featuring a custom-built theme-switching engine that seamlessly transitions your entire desktop environment — Waybar, Kitty, Yazi, Fastfetch, Hyprlock, cursors, and wallpapers — with a single command.
 
 ---
 
 ## (˶>⩊<˶) Gallery
 
-### Void
+| Theme | Preview |
+| :--- | :--- |
+| **Void** | ![Void](./assets/void-theme.png) |
+| **CityPop** | ![CityPop](./assets/citypop-theme.png) |
+| **Earth** | ![Earth](./assets/earth-theme.png) |
+| **Pastel** | ![Pastel](./assets/pastel-theme.png) |
+| **Monochrome** | ![Monochrome](./assets/mono-theme.png) |
 
-*Deep space aesthetics with pastel mint and soft pink accents.*
-![Void Theme](./assets/void-theme.png)
-
-### CityPop (Vocaloid)
-
-*Inspired by Miku and Teto. dark blue-grey with teal and hot pink.*
-![CityPop Theme](./assets/citypop-theme.png)
-
-### Earth
-
-*Nature-inspired. Sage green, warm browns, and cream whites.*
-![Earth Theme](./assets/earth-theme.png)
-
-### Pastel (Kawaii)
-
-*Soft, light, and cute. Pinks, lavenders, and high contrast text.*
-![Pastel Theme](./assets/pastel-theme.png)
-
-### Monochrome (Manga)
-
-*Stark black and white. Sharp edges, zero rounding, pure contrast.*
-![Monochrome Theme](./assets/mono-theme.png)
+*Archon, Akumu, and Estrogen are newer additions — screenshots coming soon.*
 
 ---
 
-## (˵◝ ⩊  ◜˵マ Features
+## (˵◝ ⩊ ◜˵マ Features
 
-- **Dynamic Theme Switching:** One command changes your Waybar, Kitty, Yazi, Fastfetch, and Wallpaper simultaneously.
+- **Dynamic Theme Switching:** One command changes your Waybar, Kitty, Yazi, Fastfetch, Hyprlock, cursor, and wallpaper simultaneously.
+- **8 built-in themes:** Void, Archon, CityPop, Earth, Pastel, Monochrome, Akumu, Estrogen.
 - **NixOS Native:** Built as a clean NixOS module (`hyprland-themes.nix`). No messy bash scripts cluttering your home directory.
+- **Single Source of Truth:** Every generated file (theme.conf, palette, hyprlock, GTK/X cursor defaults, Waybar/Wofi CSS) is derived from one palette per theme.
 - **Smooth Transitions:** Uses `awww` (swww) for buttery smooth, animated wallpaper transitions.
 - **Terminal Hot-Reload:** Kitty colors update instantly without needing to restart the terminal.
-- **Orbital HUD Waybar:** Minimalist, clean, and dynamically colored to match the active theme.
+- **Orbital HUD Waybar:** Floating, minimalist islands that dynamically recolor to match the active theme, plus a themed calendar popup.
 - **Custom Starship Prompt:** A beautiful, two-line prompt with Nerd Font icons.
+- **Little extras:** toggleable night light (`hyprsunset`), a Hyprland-native power menu, and an idle-timeout TUI.
 
 ---
 
@@ -61,18 +49,25 @@ Featuring a custom-built theme-switching engine that seamlessly transitions your
 | **System Fetch** | Fastfetch |
 | **Wallpaper Daemon** | Awww (swww) |
 | **Notifications** | SwayNC |
+| **Lock Screen** | Hyprlock |
+| **Idle Daemon** | Hypridle |
 
 ---
 
 ## (╥ ᴗ ╥) The Themes
 
-| Theme Name | Vibe | Background | Accent | Selected |
+| Theme | Vibe | Background | Accent | Selected |
 | :--- | :--- | :--- | :--- | :--- |
-| **Void** | Black Hole / Space | `#13141c` | `#a8e6cf` (Mint) | `#ff8b94` (Pink) |
-| **CityPop** | Vocaloid / Cyber | `#1a1b26` | `#39c5bb` (Teal) | `#f7768e` (Red) |
-| **Earth** | Nature / Flora | `#2b2d25` | `#8fbc8f` (Sage) | `#8b7355` (Brown) |
-| **Pastel** | Kawaii / Soft | `#fce7f3` | `#ec4899` (Pink) | `#a855f7` (Purple) |
-| **Monochrome** | Manga / Stark | `#0a0a0a` | `#ffffff` (White) | `#333333` (Grey) |
+| **Void** | Black hole / space | `#13141c` | `#a8e6cf` (Mint) | `#ff8b94` (Pink) |
+| **Archon** | Ink-wash / regal purple | `#232428` | `#9f7aea` (Purple) | `#805ad5` (Violet) |
+| **CityPop** | Vocaloid / cyber | `#1a1b26` | `#39c5bb` (Teal) | `#f7768e` (Red) |
+| **Earth** | Nature / flora | `#2b2d25` | `#8fbc8f` (Sage) | `#8b7355` (Brown) |
+| **Pastel** | Kawaii / soft | `#fce7f3` | `#ec4899` (Pink) | `#a855f7` (Purple) |
+| **Monochrome** | Manga / stark | `#0a0a0a` | `#ffffff` (White) | `#333333` (Grey) |
+| **Akumu** | Glitch / nightmare | `#3f4a54` | `#a8d84a` (Lime) | `#e0aee0` (Pink) |
+| **Estrogen** | Soft blue / trans pride | `#f4f7fb` | `#3ba9de` (Blue) | `#e56a8c` (Rose) |
+
+Each theme also ships its own matching cursor theme (Arlecchino, Columbina, Miku, Agnes-Tachyon, Furina, Bibata, Manhattan-Cafe…).
 
 ---
 
@@ -83,10 +78,13 @@ Featuring a custom-built theme-switching engine that seamlessly transitions your
 ```bash
 # Switch to a specific theme
 switch-theme void
+switch-theme archon
 switch-theme citypop
 switch-theme earth
 switch-theme pastel
 switch-theme monochrome
+switch-theme akumu
+switch-theme estrogen
 
 # Cycle to the next theme
 switch-theme --toggle
@@ -112,8 +110,7 @@ switch-theme --menu
    ```
 
 2. **Integrate with NixOS:**
-   Move the `hyprland-themes.nix` file to your `/etc/nixos/` directory.
-   Add it to your `imports` list in your main `configuration.nix`:
+   Move `hyprland-themes.nix` into your `/etc/nixos/` directory and add it to the `imports` list in your main `configuration.nix`:
 
    ```nix
    imports = [
@@ -129,7 +126,15 @@ switch-theme --menu
    ```
 
 4. **Copy user configs:**
-   Copy the contents of the `.config/` folder from this repo into your `~/.config/` directory.
+   Copy the contents of `.config/` into your `~/.config/` directory. Wallpapers referenced by the themes live in `~/wallpapers/`, and cursor themes are expected under `~/.icons/` (the switcher updates the GTK/X defaults for you).
+
+---
+
+## (๑•᎑•๑) Compatibility notes
+
+- **Hyprland syntax:** The config uses the current `windowrule = match:class …` form (not the old `windowrulev2`) and `permission = …, screencopy, allow` rules for `grim`/`slurp` capture.
+- **Hypridle:** `hypridle` runs as a systemd user unit; `hyprland.conf` deliberately does **not** source `hypridle.conf` because its schema belongs to the daemon, not the compositor.
+- **Generated files:** `theme.conf`, `hyprlock.conf`, `theme.css`, `kitty/theme.conf`, `wofi/theme.css`, `fastfetch/config.jsonc`, and `theme-calendar.jsonc` are emitted by the theme engine. Edit the palettes in `hyprland-themes.nix`, not the generated files.
 
 ---
 
@@ -137,17 +142,18 @@ switch-theme --menu
 
 ```text
 .
-├── hyprland-themes.nix     # The core theme switching engine
+├── hyprland-themes.nix     # Theme engine: palettes + generated configs + switch-theme
 ├── README.md
+├── starship.toml
+├── assets/                 # Theme screenshots
 └── .config/
-    ├── hypr/               # Hyprland & Hyprlock configs
-    ├── waybar/             # Waybar config & dynamic CSS
-    ├── kitty/              # Kitty terminal config
-    ├── wofi/               # Wofi launcher config
-    ├── yazi/               # Yazi file manager config
+    ├── hypr/               # Hyprland, Hyprlock, Hypridle, power menu, idle TUI
+    ├── waybar/             # Waybar config, dynamic CSS, calendar popup
+    ├── kitty/              # Kitty config + generated theme
+    ├── wofi/               # Wofi launcher + generated theme
+    ├── yazi/               # Yazi file manager theme
     ├── fastfetch/          # Fastfetch config
-    ├── swaync/             # Notification center config
-    └── starship.toml       # Starship prompt config
+    └── swaync/             # Notification center (if present)
 ```
 
 ---
@@ -157,5 +163,6 @@ switch-theme --menu
 - **Hyprland** for the best Wayland compositor.
 - **NixOS** for making reproducible, declarative setups possible.
 - **r/unixporn** for endless aesthetic inspiration.
+- Cursor themes by their respective artists.
 
 *Made with LOVE and way too much caffeine and tea and tears by Nyxie.*
